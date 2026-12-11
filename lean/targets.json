@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190611-2A1F-CovariantBellDiagonalOptimalMirroredWitnessPairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a natural number $d>3$, a real number $\\mu\\ge 0$, and two optimal entanglement witnesses $W$ and $M$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that both are covariant and Bell-diagonal in the basis specified below and satisfy $W+M=\\mu(I_d\\otimes I_d)$?",
+          "title": "Higher-dimensional covariant Bell-diagonal pairs of optimal mirrored entanglement witnesses",
+          "value": "The question asks whether the two symmetries used to study bipartite witnesses can occur together in a mirrored pair above local dimension three while both witnesses remain optimal."
+        },
+        "zh": {
+          "statement": "是否存在自然数 $d>3$、实数 $\\mu\\ge 0$，以及 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的两个最优纠缠见证 $W$ 和 $M$，使二者各自在下述基下既协变又是贝尔对角的，并满足 $W+M=\\mu(I_d\\otimes I_d)$？",
+          "title": "高维协变且贝尔对角的最优镜像纠缠见证对",
+          "value": "这个子问考察局部维数超过三后，一对镜像见证能否同时具有论文用于研究二体见证的两种对称性，并且两个见证都达到最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiheon Seong",
+          "Anindita Bera",
+          "Beatrix C. Hiesmayr",
+          "Dariusz Chruściński",
+          "Joonwoo Bae"
+        ],
+        "locator": "Section Six, Open Problems, item one, final sentence on page twenty-one. The Weyl basis and covariance are defined at the start of Section Four on page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Seong, Bera, Hiesmayr, Chruściński and Bae ask for the covariant Bell-diagonal construction. They credit the earlier example in local dimension three to Chruściński, Bera, Bae and Hiesmayr in their reference ninety-four.",
+        "revision": "0df876bda6813e2467396964ac89db92b070edb6",
+        "sha256": "3741086eaa46aac01139b231cef6116cf47126c3bfe60d22bf50a8af73d28c0f"
+      },
+      "state": "preparing",
+      "target_digest": "fca819d9d0c5943a180cb7e73e4c934e01887e7bc6ddc7a8e7b0d6ecf52160b5"
+    }
+  }
 }
