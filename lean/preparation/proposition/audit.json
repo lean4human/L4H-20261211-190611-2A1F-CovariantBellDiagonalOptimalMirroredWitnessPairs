@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four is the first dimension allowed. The lower bound also keeps the division by the dimension in the Bell formula away from zero.",
+      "clause": "dimension-and-domain",
+      "conclusion": "The same dimension determines both tensor factors, the witnesses, the density matrices and the projectors throughout the proposition.",
+      "definitions": "The product of two finite index sets of size d labels the common computational tensor basis. Operators on it are square complex matrices.",
+      "dependencies": "The existential reading comes from the singular existence question and the subsequent request to seek such pairs on page twenty-one.",
+      "hypotheses": "The question follows the three-by-three example and asks for a higher equal local dimension. In the final conjunction, three is strictly less than the chosen dimension.",
+      "nonvacuity": "A natural number passing the bound supplies the ambient space. Witness existence with the imposed properties remains a separate conjunct at that dimension.",
+      "quantifiers": "The outer existential chooses one natural local dimension. The final conjunction imposes its strict lower bound and then chooses the coefficient and the two operators.",
+      "scope_and_credit": "This is the scope of the final sentence of item one, proposed by Seong, Bera, Hiesmayr, Chruściński and Bae. The three-dimensional precedent has separate credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix fails the trace condition. Trace pairing equal to zero fails the strict detection condition.",
+      "clause": "density-and-detection",
+      "conclusion": "The real trace pairing is strictly negative for the density matrix chosen for the given witness, as required by the source detection relation.",
+      "definitions": "The predicate combines Hermiticity and nonnegative quadratic forms. The density conjunct sets the complex trace to one and detection takes the real part of the trace pairing.",
+      "dependencies": "For two Hermitian matrices, the trace of their product is real by adjoint and cyclicity of the trace. This justifies the real projection used for ordering.",
+      "hypotheses": "The detection conjunct uses a trace-one positive semidefinite matrix in the same product space as the witness. Hermiticity of the witness is imposed separately.",
+      "nonvacuity": "A trace-one density matrix is available in each allowed dimension, while a detecting one must also satisfy the strict inequality for its witness.",
+      "quantifiers": "Positive semidefiniteness universally tests all vectors, and each invocation of the optimal-witness predicate existentially chooses a density matrix.",
+      "scope_and_credit": "Equation One on page two and the detection set in Equation Ten on page four give the detection sign. Each witness has its own existential density matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero factors give zero expectation, and nonzero factors can be normalized because the quadratic form scales by a nonnegative squared norm.",
+      "clause": "block-positivity",
+      "conclusion": "Block positivity is the nonnegative direction on product vectors, and the separate detection conjunct keeps the strictly negative direction on a density matrix.",
+      "definitions": "The entry of a product vector is the product of its two local entries. The expectation sums the entrywise conjugate of the vector against its matrix image.",
+      "dependencies": "Equation One tests separable states. Convex combinations of pure product projectors and linearity of the trace identify that test with block positivity.",
+      "hypotheses": "Both vectors lie in the same local dimension. Hermiticity is included in the witness predicate and makes the product-vector expectation real.",
+      "nonvacuity": "Rank-one projectors of normalized product vectors test the extremal ingredients of separable mixtures, while other density matrices may yield a negative expectation.",
+      "quantifiers": "Every pair of local complex vectors enters the block-positivity check. The negative trace is required for at least one density matrix for each witness.",
+      "scope_and_credit": "The witnesses have the bipartite meaning used by the original authors. The source definition of a witness and the detection condition apply to each member of the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient and a zero perturbation are outside the test because they leave the original block-positive witness intact.",
+      "clause": "optimality",
+      "conclusion": "Subtracting any allowed perturbation must destroy block positivity. The final goal requires this for both original witnesses.",
+      "definitions": "The real perturbation size is cast into the complex scalar field for matrix scaling. Optimality is appended to the witness conditions already established for the same matrix.",
+      "dependencies": "Equation Sixteen supplies the subtraction criterion. Subtracting a positive semidefinite perturbation preserves Hermiticity and the strict negative detection of the original detecting state.",
+      "hypotheses": "The perturbation must be Hermitian positive semidefinite and nonzero, and its coefficient must be strictly positive.",
+      "nonvacuity": "Positive multiples of the identity give permitted nonzero perturbations in every allowed dimension. The universal condition forces loss of block positivity even for these perturbations.",
+      "quantifiers": "Every real perturbation size and every operator in the product space are tested under the positive-size and nonzero positive semidefinite hypotheses.",
+      "scope_and_credit": "The optimality notion uses the paper’s ordinary positive semidefinite subtraction criterion. The spanning property and nondecomposable optimality are distinct tests discussed in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula allows zero as a coefficient. In that case the two product-vector forms would both vanish, which conflicts with a nonzero witness since product projectors span the Hermitian space.",
+      "clause": "scalar-mirroring",
+      "conclusion": "The pair has exactly the stated sum, and the conjunction asks for two optimal witnesses that each meet both symmetry requirements.",
+      "definitions": "The identity matrix on the product index is the tensor product of the two local identities. The nonnegative real coefficient scales the global identity through its complex cast.",
+      "dependencies": "Equation Twenty on page six fixes the scalar relation. Proposition One there shows that it forces disjoint detection sets.",
+      "hypotheses": "Equation Twenty permits a nonnegative coefficient. No trace-one condition is imposed on the witnesses themselves.",
+      "nonvacuity": "The equality can hold for arbitrary scalar matrices, so the required detection and optimality conjuncts are essential to producing the requested pair.",
+      "quantifiers": "The coefficient and the two matrices are existentially chosen after selecting an allowed dimension. Each property of a witness is asserted for each matrix.",
+      "scope_and_credit": "This clause transcribes the mirroring used in item one. The independently registered item two uses Equation Seventy-Nine and requires an optimal witness sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero phase gives coefficient one on the allowed support. Zero shift gives equal indices, and the modulus wraps the shift at the final computational index.",
+      "clause": "weyl-bell-vectors",
+      "conclusion": "The code stores the unnormalized vector entries and divides their outer product by the local dimension. This is the projector onto the normalized vector written in the manuscript.",
+      "definitions": "The phase exponent is the phase label times the first residue and the second residue is the cyclic shift of the first by the shift label.",
+      "dependencies": "Equations Sixty-Four and Sixty-Five give the Weyl shift and the action on the second factor. The normalized seed has coefficient one over the square root of the dimension.",
+      "hypotheses": "The computational basis is shared by both factors, with a positive local dimension supplying the modulus and the primitive root denominator.",
+      "nonvacuity": "For every allowed pair of labels the vector has one unit-modulus entry for each first index. Its squared norm is the local dimension, so its projector is nonzero.",
+      "quantifiers": "Both Bell labels range independently over all residues below the local dimension. Each matrix coordinate uses a first and a second residue in the product index.",
+      "scope_and_credit": "The normalized seed is consistent with the use of projectors onto Bell states. The printed seed shows an unexplained multiplier near Equation Sixty-Five, and a common nonzero scale is absorbed by the real spectral coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficients may vanish or have either sign. The two sums include zero labels and stop at the final residue of their respective finite sets.",
+      "clause": "bell-diagonality",
+      "conclusion": "The finite spectral sum is exactly the Bell-diagonal operator in the frozen manuscript. The final conjunction applies the predicate to both witnesses.",
+      "definitions": "The sum uses outer products of a Bell vector with its complex conjugate in the column slot. Division by the dimension gives the normalized projectors.",
+      "dependencies": "The projector expansion directly follows Equation Sixty-Five on page seventeen. Equation Sixty-Eight later supplies a particular family of symmetric constructions.",
+      "hypotheses": "The matrices are expressed in the fixed pair of computational bases. The real coefficient field is appropriate for the Hermitian witnesses.",
+      "nonvacuity": "The basis projectors are well-defined in all allowed dimensions, with their real span including the identity. The witness predicates place separate conditions on that span.",
+      "quantifiers": "For each operator there is one real coefficient for every label pair, and the entrywise equation holds for all row and column product indices.",
+      "scope_and_credit": "The criterion uses the full Bell-diagonal class in the source definition. The fixed real off-diagonal coefficient in the later construction family is outside this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity choice of unitary gives a tautological test, while arbitrary independent phases for the diagonal entries supply all remaining tests.",
+      "clause": "diagonal-unitary-covariance",
+      "conclusion": "Each matrix is invariant under conjugation by the correlated diagonal unitary action. The statement imposes this invariance on both witnesses.",
+      "definitions": "The diagonal tensor action multiplies a row by its first local phase and the conjugate of its second local phase. The column multiplier is the conjugate of that same expression for the column index.",
+      "dependencies": "Equation Sixty-Six on page seventeen defines the action. Because the acting matrix is diagonal, its left and adjoint right actions reduce to scalar factors at each matrix entry.",
+      "hypotheses": "Both tensor factors use the same diagonal unitary, with conjugation of the second one. Its diagonal entries have modulus one in the fixed computational basis.",
+      "nonvacuity": "The diagonal unitary subgroup contains choices with distinct coordinate phases, so the entrywise condition can impose real restrictions on the matrix support.",
+      "quantifiers": "Every assignment of local unit-modulus entries is tested, and the resulting identity holds for every pair of matrix entries.",
+      "scope_and_credit": "This is the covariance of Section Four on the same basis as the Weyl construction. The final sentence of item one asks for it together with Bell diagonality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dcb9c29b2b398475970ac3c2eebea18b8da6d84a3ff52de934c9ed69a5ece421",
+  "repository": "lean4human/L4H-20261211-190611-2A1F-CovariantBellDiagonalOptimalMirroredWitnessPairs",
+  "reviewer_operation": "site-review-vur5vwP1I_f65XMMHzzE4XN15V9cxt_5-CIqtnSa030",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of the first item on page twenty-one explicitly requests covariant Bell-diagonal witnesses in the preceding higher-dimensional scalar-identity mirror problem. The frozen proposition chooses one equal local dimension beyond the cited three-dimensional example and one nonnegative real coefficient, and asks for two optimal witnesses with the stated sum. The paired clauses check the two local factors, the witness and optimality tests, the normalization and indexing of the Bell projectors, and invariance under every correlated diagonal-unitary action. The generalized optimal-sum problem in the second item is separately registered.",
+  "source_digest": "3741086eaa46aac01139b231cef6116cf47126c3bfe60d22bf50a8af73d28c0f",
+  "target_id": "proposition"
+}
