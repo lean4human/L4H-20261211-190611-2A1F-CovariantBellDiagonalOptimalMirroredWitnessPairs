@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a natural number $d>3$, a real number $\\mu\\ge 0$, and two optimal entanglement witnesses $W$ and $M$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that both are covariant and Bell-diagonal in the basis specified below and satisfy $W+M=\\mu(I_d\\otimes I_d)$?",
+      "id": "dimension-and-domain",
+      "lean_fragment": "∃ d : ℕ,\n    let Index := Fin d × Fin d\n    let Operator := Matrix Index Index ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix $\\rho$ is positive semidefinite with $\\operatorname{tr}(\\rho)=1$.",
+      "id": "density-and-detection",
+      "lean_fragment": "let positiveSemidefinite (w : Operator) : Prop :=\n      Matrix.conjTranspose w = w ∧ ∀ v : Index → ℂ, 0 ≤ expectation w v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Hermitian operator $X$ is block-positive if $(x\\otimes y)^\\dagger X(x\\otimes y)\\ge 0$ for all $x,y\\in\\mathbb C^d$. It is an entanglement witness if it is block-positive and $\\operatorname{tr}(X\\rho)<0$ for some density matrix $\\rho$.",
+      "id": "block-positivity",
+      "lean_fragment": "let blockPositive (w : Operator) : Prop :=\n      ∀ x y : Fin d → ℂ, 0 ≤ expectation w (fun a => x a.1 * y a.2)\n    let optimalWitness (w : Operator) : Prop :=\n      Matrix.conjTranspose w = w ∧\n      blockPositive w ∧\n      (∃ ρ : Operator, positiveSemidefinite ρ ∧ Matrix.trace ρ = 1 ∧\n        (Matrix.trace (w * ρ)).re < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A witness $X$ is optimal if $X-\\varepsilon P$ fails to be block-positive for every real $\\varepsilon>0$ and every nonzero positive semidefinite operator $P$.",
+      "id": "optimality",
+      "lean_fragment": "∀ (ε : ℝ) (p : Operator), 0 < ε → positiveSemidefinite p → p ≠ 0 →\n        ¬ blockPositive (w - (ε : ℂ) • p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both are covariant and Bell-diagonal in the basis specified below and satisfy $W+M=\\mu(I_d\\otimes I_d)$?",
+      "id": "scalar-mirroring",
+      "lean_fragment": "3 < d ∧\n      ∃ (μ : ℝ) (w m : Operator),\n        0 ≤ μ ∧\n        w + m = (μ : ℂ) • (1 : Operator) ∧\n        optimalWitness w ∧ optimalWitness m ∧\n        bellDiagonal w ∧ bellDiagonal m ∧\n        covariant w ∧ covariant m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the same computational basis $(e_j)_{j=0}^{d-1}$ in both factors. With $\\omega=\\exp(2\\pi i/d)$, define\n$$\n\\psi_{mk}=\\frac{1}{\\sqrt d}\\sum_{j=0}^{d-1}\\omega^{mj}e_j\\otimes e_{(j+k)\\bmod d},\\qquad 0\\le m,k<d .\n$$",
+      "id": "weyl-bell-vectors",
+      "lean_fragment": "let root : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    let bellVector (m k : Fin d) (a : Index) : ℂ :=\n      if a.2.val = (a.1.val + k.val) % d then root ^ (m.val * a.1.val) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Hermitian operator $X$ is Bell-diagonal when $X=\\sum_{m,k=0}^{d-1}c_{mk}\\psi_{mk}\\psi_{mk}^\\dagger$ for real coefficients $c_{mk}$.",
+      "id": "bell-diagonality",
+      "lean_fragment": "let bellDiagonal (w : Operator) : Prop :=\n      ∃ c : Fin d → Fin d → ℝ, ∀ a b : Index,\n        w a b = Finset.univ.sum (fun m : Fin d =>\n          Finset.univ.sum (fun k : Fin d =>\n            (c m k : ℂ) * bellVector m k a * star (bellVector m k b) / (d : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is covariant when $(U\\otimes\\overline U)X(U\\otimes\\overline U)^\\dagger=X$ for every diagonal unitary $U$ in the computational basis. Here $\\overline U$ is entrywise complex conjugation.",
+      "id": "diagonal-unitary-covariance",
+      "lean_fragment": "let covariant (w : Operator) : Prop :=\n      ∀ u : Fin d → ℂ, (∀ j : Fin d, u j * star (u j) = 1) →\n        ∀ a b : Index,\n          (u a.1 * star (u a.2)) * w a b * star (u b.1 * star (u b.2)) = w a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0df876bda6813e2467396964ac89db92b070edb6",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the search for one such pair precise. It gives the two local spaces an equal dimension above three, spells out both symmetries in the same computational basis and requires each witness to be optimal.",
+      "credit": "Jiheon Seong, Anindita Bera, Beatrix C. Hiesmayr, Dariusz Chruściński and Joonwoo Bae pose the symmetry-constrained question in the final sentence of the first item in Section Six. They credit the earlier pair in local dimension three to Chruściński, Bera, Bae and Hiesmayr in reference ninety-four.",
+      "motivation": "A three-dimensional bipartite example has two optimal witnesses whose sum is a nonnegative multiple of the identity. The paper asks whether such a pair occurs in a larger equal local dimension with both witnesses covariant under diagonal unitaries and diagonal in the generalized Bell basis.",
+      "statement": "Does there exist a natural number $d>3$, a real number $\\mu\\ge 0$, and two optimal entanglement witnesses $W$ and $M$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that both are covariant and Bell-diagonal in the basis specified below and satisfy $W+M=\\mu(I_d\\otimes I_d)$?",
+      "title": "Higher-dimensional covariant Bell-diagonal pairs of optimal mirrored entanglement witnesses"
+    },
+    "zh": {
+      "contribution": "目标把寻找一个符合条件的实例写成存在命题。二体两侧取相同且大于三的局部维数，在同一计算基下给出两种对称性，分别要求两个见证最优。",
+      "credit": "Jiheon Seong、Anindita Bera、Beatrix C. Hiesmayr、Dariusz Chruściński 和 Joonwoo Bae 在第六节第一项末句提出这个带对称性要求的子问。该文将局部维数为三的早期实例归于参考文献第九十四条的 Chruściński、Bera、Bae 和 Hiesmayr。",
+      "motivation": "已有局部维数为三的二体实例，其两个最优见证之和是恒等算符的非负实数倍。论文继续追问能否在更大的相同局部维数找到这样的见证对，并要求二者各自对对角酉作用协变且在广义贝尔基下对角。",
+      "statement": "是否存在自然数 $d>3$、实数 $\\mu\\ge 0$，以及 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的两个最优纠缠见证 $W$ 和 $M$，使二者各自在下述基下既协变又是贝尔对角的，并满足 $W+M=\\mu(I_d\\otimes I_d)$？",
+      "title": "高维协变且贝尔对角的最优镜像纠缠见证对"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190611-2A1F-CovariantBellDiagonalOptimalMirroredWitnessPairs",
+  "review_scope": {
+    "boundary_cases": "The known example in dimension three is below the required bound. The mirror coefficient may initially be zero under the source definition. Zero perturbations are excluded and product vectors may include the zero vector.",
+    "correspondence": {
+      "conclusion": "The proposition asks for actual witnesses whose sum is the scalar identity and for which optimality, Bell diagonality and covariance hold individually for both members.",
+      "correspondence": "The finite product index encodes the tensor basis. Matrix entries encode the pure-state inequalities, both witness tests, the Weyl projectors and the conjugation action using the same basis.",
+      "definitions": "Equations One, Ten and Sixteen supply the witness, detection and optimality notions. Equation Twenty gives scalar-identity mirroring. Equations Sixty-Four through Sixty-Six specify the Weyl Bell basis and the diagonal-unitary action.",
+      "hypotheses": "The two factors have the same finite complex dimension, strictly above three. The mirror coefficient is a nonnegative real number and the computational basis identifies the Weyl basis and the diagonal subgroup on both factors.",
+      "reviewer": "site-review-vur5vwP1I_f65XMMHzzE4XN15V9cxt_5-CIqtnSa030",
+      "scope": "The words “seek such pairs” refer to the immediately preceding higher-dimensional scalar-identity question. The generalized sum in the second item of Section Six has a different defining relation and a different registered problem.",
+      "source_statement": "The final sentence of the first item in Section Six asks for a covariant Bell-diagonal pair of optimal witnesses extending the preceding scalar-identity construction question to an equal local dimension above three."
+    },
+    "dependencies": "The mathematical definitions are expressed in the finite-dimensional matrix language of Mathlib. The target uses the source definitions, with the Bell vector normalized to form a projector, and invokes no upstream solution declaration.",
+    "domains": "Natural numbers index the local dimensions, finite residue labels index each computational basis, and the operators are complex matrices on the product index. The scalar, perturbation size and Bell coefficients are real.",
+    "nonvacuity": "The target must exhibit a dimension above three and two actual witnesses, each detecting a trace-one positive semidefinite matrix. The dimension bound and symmetry predicates alone cannot satisfy the existence claim.",
+    "preparer": "site-publication-0df876bda6813e2467396964ac89db92b070edb6",
+    "reviewer": "site-review-vur5vwP1I_f65XMMHzzE4XN15V9cxt_5-CIqtnSa030",
+    "source_sha256": "3741086eaa46aac01139b231cef6116cf47126c3bfe60d22bf50a8af73d28c0f",
+    "target_digest": "fca819d9d0c5943a180cb7e73e4c934e01887e7bc6ddc7a8e7b0d6ecf52160b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiheon Seong",
+      "Anindita Bera",
+      "Beatrix C. Hiesmayr",
+      "Dariusz Chruściński",
+      "Joonwoo Bae"
+    ],
+    "locator": "Section Six, Open Problems, item one, final sentence on page twenty-one. The Weyl basis and covariance are defined at the start of Section Four on page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Seong, Bera, Hiesmayr, Chruściński and Bae ask for the covariant Bell-diagonal construction. They credit the earlier example in local dimension three to Chruściński, Bera, Bae and Hiesmayr in their reference ninety-four.",
+    "revision": "0df876bda6813e2467396964ac89db92b070edb6",
+    "sha256": "3741086eaa46aac01139b231cef6116cf47126c3bfe60d22bf50a8af73d28c0f"
+  },
+  "source_digest": "3741086eaa46aac01139b231cef6116cf47126c3bfe60d22bf50a8af73d28c0f",
+  "sources": {
+    "README.md": {
+      "sha256": "3741086eaa46aac01139b231cef6116cf47126c3bfe60d22bf50a8af73d28c0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ d : ℕ,\n    let Index := Fin d × Fin d\n    let Operator := Matrix Index Index ℂ\n    let expectation (w : Operator) (v : Index → ℂ) : ℝ :=\n      (Finset.univ.sum (fun a : Index => star (v a) * (Matrix.mulVec w v) a)).re\n    let positiveSemidefinite (w : Operator) : Prop :=\n      Matrix.conjTranspose w = w ∧ ∀ v : Index → ℂ, 0 ≤ expectation w v\n    let blockPositive (w : Operator) : Prop :=\n      ∀ x y : Fin d → ℂ, 0 ≤ expectation w (fun a => x a.1 * y a.2)\n    let optimalWitness (w : Operator) : Prop :=\n      Matrix.conjTranspose w = w ∧\n      blockPositive w ∧\n      (∃ ρ : Operator, positiveSemidefinite ρ ∧ Matrix.trace ρ = 1 ∧\n        (Matrix.trace (w * ρ)).re < 0) ∧\n      ∀ (ε : ℝ) (p : Operator), 0 < ε → positiveSemidefinite p → p ≠ 0 →\n        ¬ blockPositive (w - (ε : ℂ) • p)\n    let root : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    let bellVector (m k : Fin d) (a : Index) : ℂ :=\n      if a.2.val = (a.1.val + k.val) % d then root ^ (m.val * a.1.val) else 0\n    let bellDiagonal (w : Operator) : Prop :=\n      ∃ c : Fin d → Fin d → ℝ, ∀ a b : Index,\n        w a b = Finset.univ.sum (fun m : Fin d =>\n          Finset.univ.sum (fun k : Fin d =>\n            (c m k : ℂ) * bellVector m k a * star (bellVector m k b) / (d : ℂ)))\n    let covariant (w : Operator) : Prop :=\n      ∀ u : Fin d → ℂ, (∀ j : Fin d, u j * star (u j) = 1) →\n        ∀ a b : Index,\n          (u a.1 * star (u a.2)) * w a b * star (u b.1 * star (u b.2)) = w a b\n    3 < d ∧\n      ∃ (μ : ℝ) (w m : Operator),\n        0 ≤ μ ∧\n        w + m = (μ : ℂ) • (1 : Operator) ∧\n        optimalWitness w ∧ optimalWitness m ∧\n        bellDiagonal w ∧ bellDiagonal m ∧\n        covariant w ∧ covariant m\n",
+    "state": "preparing",
+    "target_digest": "fca819d9d0c5943a180cb7e73e4c934e01887e7bc6ddc7a8e7b0d6ecf52160b5"
+  },
+  "target_id": "proposition"
+}
